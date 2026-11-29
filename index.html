@@ -28,6 +28,7 @@ nav a:hover{color:var(--yellow)}
 .lang button{font:inherit;font-weight:800;font-size:14px;background:var(--bg);color:var(--ink);border:2px solid var(--black);border-radius:8px;padding:4px 10px;cursor:pointer}
 .lang button[aria-pressed="true"]{background:var(--yellow);color:var(--black)}
 
+.acct{font-weight:800;font-size:14px;text-decoration:none;background:var(--yellow);color:var(--black);border:2px solid var(--black);border-radius:8px;padding:10px 14px;min-height:44px;display:inline-flex;align-items:center}
 .hero{padding:56px 0 48px;text-align:center}
 .hero .logo{width:min(560px,90%);height:auto;filter:drop-shadow(0 0 22px rgba(56,182,255,.35))}
 .tagline{font-size:clamp(19px,3vw,26px);font-weight:700;max-width:620px;margin:14px auto 22px}
@@ -81,6 +82,7 @@ footer a{margin-right:16px}
       <button type="button" data-lang="es">ES</button>
       <button type="button" data-lang="pt">PT</button>
     </div>
+    <a class="acct" id="acct" href="account.html">Sign in</a>
   </div>
 </header>
 
@@ -143,7 +145,7 @@ var T = {
     i4_t:"Spells", i4_b:"Outplay your opponent with spells.",
     soon_title:"Cards and News are on the way",
     soon_body:"We are building the game room, the card gallery and the news page. Check back soon.",
-    privacy:"Privacy"
+    privacy:"Privacy", signin:"Sign in", account:"Account"
   },
   es:{
     taglines:["Un juego de cartas coleccionables donde cada carta vence a una y pierde contra otra. Solo los fuertes sobreviven."],
@@ -157,7 +159,7 @@ var T = {
     i4_t:"Hechizos", i4_b:"Supera a tu rival con hechizos.",
     soon_title:"Cartas y Noticias llegan pronto",
     soon_body:"Estamos construyendo la sala de juego, la galería de cartas y la página de noticias. Vuelve pronto.",
-    privacy:"Privacidad"
+    privacy:"Privacidad", signin:"Iniciar sesión", account:"Cuenta"
   },
   pt:{
     taglines:["Um jogo de cartas colecionáveis onde cada carta vence uma e perde para outra. Só os fortes sobrevivem."],
@@ -171,7 +173,7 @@ var T = {
     i4_t:"Feitiços", i4_b:"Supere seu adversário com feitiços.",
     soon_title:"Cartas e Novidades chegam em breve",
     soon_body:"Estamos construindo a sala de jogo, a galeria de cartas e a página de novidades. Volte em breve.",
-    privacy:"Privacidade"
+    privacy:"Privacidade", signin:"Entrar", account:"Conta"
   }
 };
 
@@ -187,6 +189,9 @@ function setLang(l){
     b.setAttribute("aria-pressed", b.getAttribute("data-lang") === l ? "true" : "false");
   });
   try { localStorage.setItem("lh-lang", l); } catch(e) {}
+  var a = document.getElementById("acct"), has = false;
+  try { has = !!localStorage.getItem("lh-acct"); } catch(e) {}
+  a.textContent = has ? d.account : d.signin;
 }
 document.querySelectorAll(".lang button").forEach(function(b){
   b.addEventListener("click", function(){ setLang(b.getAttribute("data-lang")); });

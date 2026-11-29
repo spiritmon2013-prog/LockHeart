@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LockHeart - Account</title>
+<meta name="robots" content="noindex">
+<style>
+:root{
+  --bg:#14162B; --panel:#2A2E57; --ink:#FFFFFF; --muted:#B9BEE6;
+  --blue:#38B6FF; --red:#FF3030; --yellow:#FFDD57; --black:#000;
+  --err:#FFB3B8; --ok:#9BF2BC;
+  --font:"Trebuchet MS","Arial Rounded MT Bold","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.5;font-size:17px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{padding:14px 0;border-bottom:3px solid var(--black);background:var(--panel)}
+header .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand img{height:34px;display:block}
+nav{display:flex;gap:18px;flex:1;font-weight:700}
+nav a{text-decoration:none;color:var(--muted);padding:4px 2px}
+nav a:hover{color:var(--yellow)}
+.lang{display:flex;gap:6px}
+.lang button{font:inherit;font-weight:800;font-size:14px;background:var(--bg);color:var(--ink);border:2px solid var(--black);border-radius:8px;padding:4px 10px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--yellow);color:var(--black)}
+main{padding:36px 0 56px}
+.card{background:var(--panel);border:3px solid var(--black);border-radius:14px;padding:26px;box-shadow:6px 6px 0 var(--blue);max-width:480px;margin:0 auto}
+h1{font-size:clamp(24px,4vw,30px);line-height:1.2;margin-bottom:8px}
+.lead{color:var(--muted);margin-bottom:20px}
+.tabs{display:flex;gap:8px;margin-bottom:18px}
+.tabs button{flex:1;font:inherit;font-weight:800;font-size:16px;min-height:44px;background:var(--bg);color:var(--ink);border:3px solid var(--black);border-radius:10px;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--yellow);color:var(--black)}
+label{display:block;font-weight:700;font-size:15px;margin:0 0 6px}
+input[type=email],input[type=password],input[type=text]{width:100%;min-height:44px;font:inherit;font-size:16px;padding:10px 14px;margin-bottom:14px;color:var(--ink);background:var(--bg);border:3px solid var(--black);border-radius:10px}
+.hint{color:var(--muted);font-size:14px;margin:-8px 0 14px}
+.show{display:flex;align-items:center;gap:10px;font-weight:400;color:var(--muted);margin:0 0 16px;min-height:44px}
+.show input{width:22px;height:22px;margin:0}
+.btn{display:block;width:100%;min-height:48px;font:inherit;font-weight:800;font-size:18px;padding:10px 20px;border:3px solid var(--black);border-radius:12px;cursor:pointer;text-align:center;text-decoration:none}
+.btn.main{background:var(--yellow);color:var(--black);box-shadow:5px 5px 0 var(--red)}
+.btn.alt{background:#fff;color:var(--black);box-shadow:5px 5px 0 var(--blue)}
+.btn.ghost{background:var(--bg);color:var(--ink)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.or{display:flex;align-items:center;gap:12px;color:var(--muted);margin:18px 0;font-size:15px}
+.or:before,.or:after{content:"";flex:1;height:2px;background:var(--black)}
+.link{display:inline-block;background:none;border:0;color:var(--blue);font:inherit;font-size:15px;text-decoration:underline;cursor:pointer;padding:12px 0;min-height:44px}
+.kids{color:var(--muted);font-size:14px;margin-top:10px}
+#msg{margin-top:16px;font-weight:700;min-height:1.5em}
+#msg.err{color:var(--err)}
+#msg.ok{color:var(--ok)}
+.stack{display:grid;gap:14px}
+footer{padding:20px 0 40px;color:var(--muted);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media (max-width:640px){nav{order:3;flex-basis:100%;justify-content:space-between}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="LockHeart"><img src="assets/logo.png" alt="LockHeart"></a>
+    <nav aria-label="Main">
+      <a href="play/" data-i18n="nav_play">Play</a>
+      <a href="index.html#soon" data-i18n="nav_cards">Cards</a>
+      <a href="index.html#soon" data-i18n="nav_news">News</a>
+      <a href="index.html#community" data-i18n="nav_community">Community</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="es">ES</button>
+      <button type="button" data-lang="pt">PT</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="card" aria-labelledby="title">
+      <h1 id="title" data-i18n="loading">One moment…</h1>
+      <p class="lead" id="lead"></p>
+
+      <div id="authbox" hidden>
+        <div class="tabs" role="group" aria-label="Account">
+          <button type="button" id="tabIn" data-i18n="tab_in" aria-pressed="true">Sign in</button>
+          <button type="button" id="tabUp" data-i18n="tab_up" aria-pressed="false">Create account</button>
+        </div>
+        <form id="form" novalidate>
+          <label for="email" data-i18n="email">Email</label>
+          <input id="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
+          <label for="pw" data-i18n="pass">Password</label>
+          <input id="pw" type="password" autocomplete="current-password" required>
+          <p class="hint" id="pwhint" data-i18n="pass_hint" hidden>At least 8 characters.</p>
+          <label class="show"><input id="showpw" type="checkbox"><span data-i18n="show">Show password</span></label>
+          <button class="btn main" id="submit" type="submit" data-i18n="btn_in">Sign in</button>
+        </form>
+        <div class="or" aria-hidden="true"><span data-i18n="or">or</span></div>
+        <button class="btn alt" id="google" type="button" data-i18n="google">Continue with Google</button>
+        <button class="link" id="forgot" type="button" data-i18n="forgot">Forgot your password?</button>
+        <p class="kids" data-i18n="kids"></p>
+      </div>
+
+      <div id="memberbox" class="stack" hidden>
+        <a class="btn main" href="play/" data-i18n="play">Play now</a>
+        <button class="btn ghost" id="signout" type="button" data-i18n="signout">Sign out</button>
+      </div>
+
+      <p id="msg" role="status" aria-live="polite"></p>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="index.html">LockHeart</a>
+    <a href="#" data-i18n="privacy">Privacy</a>
+  </div>
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+var CFG={apiKey:"AIzaSyDjs06rnE6IQg8xmnl6SEZ9942Z0HDfmH4",authDomain:"lockheart-922f8.firebaseapp.com",databaseURL:"https://lockheart-922f8-default-rtdb.europe-west1.firebasedatabase.app",projectId:"lockheart-922f8",appId:"1:249698478439:web:c36494939b14e2ab84a7c2"};
+
+var T = {
+  en:{
+    nav_play:"Play", nav_cards:"Cards", nav_news:"News", nav_community:"Community",
+    loading:"One moment…",
+    title_out:"Sign in or create an account", lead_out:"Save your progress and play online with friends.",
+    title_guest:"You’re playing as a guest", lead_guest:"Create an account to save your progress and play on any computer. Your guest session carries over.",
+    title_member:"You’re signed in", member_as:"Signed in as",
+    tab_in:"Sign in", tab_up:"Create account",
+    email:"Email", pass:"Password", pass_hint:"At least 8 characters.", show:"Show password",
+    btn_in:"Sign in", btn_up:"Create account", or:"or", google:"Continue with Google", forgot:"Forgot your password?",
+    kids:"Players under 13: ask a parent or guardian to create the account with their email. We only keep your email to save your progress.",
+    play:"Play now", signout:"Sign out", privacy:"Privacy",
+    ok_in:"Welcome back!", ok_up:"Account created. Your progress is saved.", ok_out:"You are signed out.",
+    reset_sent:"If that email has an account, a reset link is on its way. Check your inbox and spam folder.",
+    need_email:"Type your email first.", need_pass:"Use at least 8 characters for your password.",
+    e_inuse:"That email already has an account. Try signing in instead.",
+    e_email:"That email address doesn’t look right.",
+    e_weak:"That password is too weak. Use at least 8 characters.",
+    e_cred:"Wrong email or password.",
+    e_many:"Too many tries. Please wait a few minutes and try again.",
+    e_net:"Can’t reach the sign-in service. Check your connection and try again.",
+    e_popup:"The Google window was closed before finishing.",
+    e_blocked:"Your browser blocked the Google window. Allow pop-ups for this site and try again.",
+    e_domain:"This website address isn’t authorised in Firebase yet.",
+    e_op:"This sign-in method isn’t turned on in Firebase yet.",
+    e_other:"Something went wrong. Please try again."
+  },
+  es:{
+    nav_play:"Jugar", nav_cards:"Cartas", nav_news:"Noticias", nav_community:"Comunidad",
+    loading:"Un momento…",
+    title_out:"Inicia sesión o crea una cuenta", lead_out:"Guarda tu progreso y juega en línea con amigos.",
+    title_guest:"Estás jugando como invitado", lead_guest:"Crea una cuenta para guardar tu progreso y jugar desde cualquier ordenador. Tu sesión de invitado se conserva.",
+    title_member:"Has iniciado sesión", member_as:"Sesión iniciada como",
+    tab_in:"Iniciar sesión", tab_up:"Crear cuenta",
+    email:"Correo electrónico", pass:"Contraseña", pass_hint:"Al menos 8 caracteres.", show:"Mostrar contraseña",
+    btn_in:"Iniciar sesión", btn_up:"Crear cuenta", or:"o", google:"Continuar con Google", forgot:"¿Olvidaste tu contraseña?",
+    kids:"Jugadores menores de 13 años: pide a un padre, madre o tutor que cree la cuenta con su correo. Solo guardamos tu correo para conservar tu progreso.",
+    play:"Jugar ahora", signout:"Cerrar sesión", privacy:"Privacidad",
+    ok_in:"¡Bienvenido de nuevo!", ok_up:"Cuenta creada. Tu progreso está guardado.", ok_out:"Has cerrado sesión.",
+    reset_sent:"Si ese correo tiene una cuenta, te llegará un enlace para restablecerla. Revisa tu bandeja de entrada y el spam.",
+    need_email:"Escribe primero tu correo.", need_pass:"Usa al menos 8 caracteres en la contraseña.",
+    e_inuse:"Ese correo ya tiene una cuenta. Prueba a iniciar sesión.",
+    e_email:"Ese correo no parece válido.",
+    e_weak:"La contraseña es demasiado débil. Usa al menos 8 caracteres.",
+    e_cred:"Correo o contraseña incorrectos.",
+    e_many:"Demasiados intentos. Espera unos minutos e inténtalo de nuevo.",
+    e_net:"No se puede conectar con el servicio de acceso. Revisa tu conexión e inténtalo de nuevo.",
+    e_popup:"Se cerró la ventana de Google antes de terminar.",
+    e_blocked:"Tu navegador bloqueó la ventana de Google. Permite las ventanas emergentes en este sitio e inténtalo de nuevo.",
+    e_domain:"La dirección de este sitio todavía no está autorizada en Firebase.",
+    e_op:"Este método de acceso todavía no está activado en Firebase.",
+    e_other:"Algo salió mal. Inténtalo de nuevo."
+  },
+  pt:{
+    nav_play:"Jogar", nav_cards:"Cartas", nav_news:"Novidades", nav_community:"Comunidade",
+    loading:"Um momento…",
+    title_out:"Entre ou crie uma conta", lead_out:"Salve seu progresso e jogue online com amigos.",
+    title_guest:"Você está jogando como convidado", lead_guest:"Crie uma conta para salvar seu progresso e jogar em qualquer computador. Sua sessão de convidado é mantida.",
+    title_member:"Você está conectado", member_as:"Conectado como",
+    tab_in:"Entrar", tab_up:"Criar conta",
+    email:"E-mail", pass:"Senha", pass_hint:"Pelo menos 8 caracteres.", show:"Mostrar senha",
+    btn_in:"Entrar", btn_up:"Criar conta", or:"ou", google:"Continuar com o Google", forgot:"Esqueceu a senha?",
+    kids:"Jogadores com menos de 13 anos: peça a um pai, mãe ou responsável para criar a conta com o e-mail deles. Guardamos seu e-mail apenas para salvar seu progresso.",
+    play:"Jogar agora", signout:"Sair", privacy:"Privacidade",
+    ok_in:"Bem-vindo de volta!", ok_up:"Conta criada. Seu progresso está salvo.", ok_out:"Você saiu da conta.",
+    reset_sent:"Se esse e-mail tiver uma conta, um link para redefinir a senha está a caminho. Confira a caixa de entrada e o spam.",
+    need_email:"Digite seu e-mail primeiro.", need_pass:"Use pelo menos 8 caracteres na senha.",
+    e_inuse:"Esse e-mail já tem uma conta. Tente entrar.",
+    e_email:"Esse e-mail não parece válido.",
+    e_weak:"A senha é fraca demais. Use pelo menos 8 caracteres.",
+    e_cred:"E-mail ou senha incorretos.",
+    e_many:"Tentativas demais. Espere alguns minutos e tente de novo.",
+    e_net:"Não foi possível acessar o serviço de login. Verifique sua conexão e tente de novo.",
+    e_popup:"A janela do Google foi fechada antes de terminar.",
+    e_blocked:"Seu navegador bloqueou a janela do Google. Permita pop-ups neste site e tente de novo.",
+    e_domain:"O endereço deste site ainda não está autorizado no Firebase.",
+    e_op:"Este método de login ainda não está ativado no Firebase.",
+    e_other:"Algo deu errado. Tente de novo."
+  }
+};
+
+var lang="en", mode="in", state="loading", busy=false, auth=null;
+var $=function(id){return document.getElementById(id)};
+function t(k){return (T[lang]&&T[lang][k]) || T.en[k] || k}
+
+function say(key,kind){var m=$("msg");m.textContent=key?t(key):"";m.className=kind||""}
+
+function ERR(code){
+  var map={
+    "auth/email-already-in-use":"e_inuse","auth/credential-already-in-use":"e_inuse",
+    "auth/invalid-email":"e_email","auth/missing-email":"e_email",
+    "auth/weak-password":"e_weak",
+    "auth/wrong-password":"e_cred","auth/invalid-credential":"e_cred","auth/user-not-found":"e_cred","auth/invalid-login-credentials":"e_cred",
+    "auth/too-many-requests":"e_many","auth/network-request-failed":"e_net",
+    "auth/popup-closed-by-user":"e_popup","auth/cancelled-popup-request":"e_popup","auth/popup-blocked":"e_blocked",
+    "auth/unauthorized-domain":"e_domain","auth/operation-not-allowed":"e_op"
+  };
+  return map[code]||"e_other";
+}
+
+function applyText(){
+  document.documentElement.lang=(lang==="pt"?"pt-BR":lang);
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    var v=T[lang][el.getAttribute("data-i18n")];
+    if(v) el.textContent=v;
+  });
+  document.querySelectorAll(".lang button").forEach(function(b){
+    b.setAttribute("aria-pressed",b.getAttribute("data-lang")===lang?"true":"false");
+  });
+  if(auth){try{auth.languageCode=(lang==="pt"?"pt-BR":lang)}catch(e){}}
+  paint();
+}
+
+function setMode(m){
+  mode=m;
+  $("tabIn").setAttribute("aria-pressed",m==="in"?"true":"false");
+  $("tabUp").setAttribute("aria-pressed",m==="up"?"true":"false");
+  $("submit").textContent=t(m==="in"?"btn_in":"btn_up");
+  $("pw").setAttribute("autocomplete",m==="in"?"current-password":"new-password");
+  $("pwhint").hidden=(m!=="up");
+  $("forgot").hidden=(m!=="in");
+}
+
+function paint(){
+  var u=auth&&auth.currentUser;
+  var title=$("title"), lead=$("lead");
+  $("authbox").hidden=true; $("memberbox").hidden=true;
+  if(state==="loading"){title.textContent=t("loading");lead.textContent="";return}
+  if(!u){
+    title.textContent=t("title_out");lead.textContent=t("lead_out");$("authbox").hidden=false;
+  }else if(u.isAnonymous){
+    title.textContent=t("title_guest");lead.textContent=t("lead_guest");$("authbox").hidden=false;
+  }else{
+    title.textContent=t("title_member");lead.textContent=t("member_as")+" "+(u.email||u.displayName||"");$("memberbox").hidden=false;
+  }
+  setMode(mode);
+  try{
+    if(u&&!u.isAnonymous) localStorage.setItem("lh-acct","1"); else localStorage.removeItem("lh-acct");
+  }catch(e){}
+}
+
+function setBusy(b){
+  busy=b;
+  ["submit","google","forgot","signout","tabIn","tabUp"].forEach(function(id){var el=$(id);if(el)el.disabled=b});
+}
+
+async function run(fn,okKey){
+  if(busy)return;
+  if(!auth){say("e_net","err");return}
+  setBusy(true);say("",""); 
+  try{
+    await fn();
+    state="ready";paint();
+    if(okKey)say(okKey,"ok");
+  }catch(e){
+    say(ERR(e&&e.code),"err");
+  }finally{setBusy(false)}
+}
+
+function emailVal(){return $("email").value.trim()}
+
+$("form").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  var em=emailVal(), pw=$("pw").value;
+  if(!em){say("need_email","err");$("email").focus();return}
+  if(mode==="up"&&pw.length<8){say("need_pass","err");$("pw").focus();return}
+  if(!pw){say("e_cred","err");$("pw").focus();return}
+  if(mode==="up"){
+    run(function(){
+      var u=auth.currentUser;
+      if(u&&u.isAnonymous){
+        return u.linkWithCredential(firebase.auth.EmailAuthProvider.credential(em,pw));
+      }
+      return auth.createUserWithEmailAndPassword(em,pw);
+    },"ok_up");
+  }else{
+    run(function(){return auth.signInWithEmailAndPassword(em,pw)},"ok_in");
+  }
+});
+
+$("google").addEventListener("click",function(){
+  run(async function(){
+    var p=new firebase.auth.GoogleAuthProvider();
+    var u=auth.currentUser;
+    try{
+      if(u&&u.isAnonymous) return await u.linkWithPopup(p);
+      return await auth.signInWithPopup(p);
+    }catch(e){
+      if(e&&e.code==="auth/credential-already-in-use"&&e.credential){
+        return await auth.signInWithCredential(e.credential);
+      }
+      throw e;
+    }
+  },"ok_in");
+});
+
+$("forgot").addEventListener("click",function(){
+  var em=emailVal();
+  if(!em){say("need_email","err");$("email").focus();return}
+  if(busy||!auth){if(!auth)say("e_net","err");return}
+  setBusy(true);say("","");
+  auth.sendPasswordResetEmail(em).then(function(){say("reset_sent","ok")},function(e){
+    if(e&&e.code==="auth/user-not-found"){say("reset_sent","ok")}else{say(ERR(e&&e.code),"err")}
+  }).then(function(){setBusy(false)});
+});
+
+$("signout").addEventListener("click",function(){
+  run(function(){return auth.signOut()},"ok_out");
+});
+
+$("tabIn").addEventListener("click",function(){setMode("in");say("","")});
+$("tabUp").addEventListener("click",function(){setMode("up");say("","")});
+$("showpw").addEventListener("change",function(){$("pw").type=this.checked?"text":"password"});
+
+document.querySelectorAll(".lang button").forEach(function(b){
+  b.addEventListener("click",function(){
+    lang=b.getAttribute("data-lang");
+    try{localStorage.setItem("lh-lang",lang)}catch(e){}
+    applyText();
+  });
+});
+
+(function start(){
+  var s="";
+  try{s=localStorage.getItem("lh-lang")||""}catch(e){}
+  if(!T[s]) s=(navigator.language||"en").slice(0,2);
+  lang=T[s]?s:"en";
+  if(window.firebase){
+    try{
+      firebase.initializeApp(CFG);
+      auth=firebase.auth();
+      auth.onAuthStateChanged(function(u){
+        state="ready";
+        mode=(u&&u.isAnonymous)?"up":(mode||"in");
+        paint();
+      });
+    }catch(e){auth=null}
+  }
+  applyText();
+  if(!auth){state="ready";paint();say("e_net","err")}
+})();
+</script>
+</body>
+</html>
