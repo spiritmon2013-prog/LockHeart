@@ -286,7 +286,7 @@ function fbNet(){
   var db,uid;
   var ready=(async function(){
     await load(BASE+"firebase-app-compat.js");await load(BASE+"firebase-auth-compat.js");await load(BASE+"firebase-database-compat.js");
-    firebase.initializeApp(CFG);var c=await firebase.auth().signInAnonymously();uid=c.user.uid;db=firebase.database();return uid})();
+    firebase.initializeApp(CFG);var A=firebase.auth();var u0=await new Promise(function(r){var o=A.onAuthStateChanged(function(u){o();r(u)})});if(!u0){u0=(await A.signInAnonymously()).user}uid=u0.uid;db=firebase.database();return uid})();
   function sub(q,ev,cb,er){var off=function(){},dead=0;
     ready.then(function(){if(dead)return;var r=q();var h=r.on(ev,function(s){cb(s)},function(e){if(er)er(e)});off=function(){r.off(ev,h)}}).catch(function(e){if(er)er(e)});
     return function(){dead=1;off()}}
