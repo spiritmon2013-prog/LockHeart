@@ -74,8 +74,10 @@ footer a{margin-right:16px}
     <nav aria-label="Main">
       <a href="play/" data-i18n="nav_play">Play</a>
       <a href="#soon" data-i18n="nav_cards">Cards</a>
+      <a href="missions.html" data-i18n="nav_missions">Missions</a>
+      <a href="progression.html" data-i18n="nav_progression">Progression</a>
+      <a href="store.html" data-i18n="nav_store">Store</a>
       <a href="#soon" data-i18n="nav_news">News</a>
-      <a href="#community" data-i18n="nav_community">Community</a>
     </nav>
     <div class="lang" role="group" aria-label="Language">
       <button type="button" data-lang="en">EN</button>
@@ -135,7 +137,7 @@ footer a{margin-right:16px}
 var T = {
   en:{
     taglines:["A trading card game where every card beats one and loses to another. Only the strong survive."],
-    nav_play:"Play", nav_cards:"Cards", nav_news:"News", nav_community:"Community",
+    nav_play:"Play", nav_cards:"Cards", nav_news:"News", nav_community:"Community", nav_missions:"Missions", nav_progression:"Progression", nav_store:"Store",
     play_now:"Play now", browse_cards:"Browse cards", online_soon:"Play against the CPU, or challenge a friend online.",
     about_title:"What is LockHeart?",
     about_body:"A trading card game built on a rock-paper-scissors system: every card is strong against one and weak against another.",
@@ -145,11 +147,11 @@ var T = {
     i4_t:"Spells", i4_b:"Outplay your opponent with spells.",
     soon_title:"Cards and News are on the way",
     soon_body:"We are building the game room, the card gallery and the news page. Check back soon.",
-    privacy:"Privacy", signin:"Sign in", account:"Account"
+    privacy:"Privacy", signin:"Sign in", account:"Profile"
   },
   es:{
     taglines:["Un juego de cartas coleccionables donde cada carta vence a una y pierde contra otra. Solo los fuertes sobreviven."],
-    nav_play:"Jugar", nav_cards:"Cartas", nav_news:"Noticias", nav_community:"Comunidad",
+    nav_play:"Jugar", nav_cards:"Cartas", nav_news:"Noticias", nav_community:"Comunidad", nav_missions:"Misiones", nav_progression:"Progresión", nav_store:"Tienda",
     play_now:"Jugar ahora", browse_cards:"Ver cartas", online_soon:"Juega contra la CPU o desafía a un amigo en línea.",
     about_title:"¿Qué es LockHeart?",
     about_body:"Un juego de cartas coleccionables basado en un sistema de piedra, papel o tijera: cada carta es fuerte contra una y débil contra otra.",
@@ -159,11 +161,11 @@ var T = {
     i4_t:"Hechizos", i4_b:"Supera a tu rival con hechizos.",
     soon_title:"Cartas y Noticias llegan pronto",
     soon_body:"Estamos construyendo la sala de juego, la galería de cartas y la página de noticias. Vuelve pronto.",
-    privacy:"Privacidad", signin:"Iniciar sesión", account:"Cuenta"
+    privacy:"Privacidad", signin:"Iniciar sesión", account:"Perfil"
   },
   pt:{
     taglines:["Um jogo de cartas colecionáveis onde cada carta vence uma e perde para outra. Só os fortes sobrevivem."],
-    nav_play:"Jogar", nav_cards:"Cartas", nav_news:"Novidades", nav_community:"Comunidade",
+    nav_play:"Jogar", nav_cards:"Cartas", nav_news:"Novidades", nav_community:"Comunidade", nav_missions:"Missões", nav_progression:"Progressão", nav_store:"Loja",
     play_now:"Jogar agora", browse_cards:"Ver cartas", online_soon:"Jogue contra a CPU ou desafie um amigo online.",
     about_title:"O que é o LockHeart?",
     about_body:"Um jogo de cartas colecionáveis baseado em um sistema de pedra, papel e tesoura: cada carta é forte contra uma e fraca contra outra.",
@@ -173,7 +175,7 @@ var T = {
     i4_t:"Feitiços", i4_b:"Supere seu adversário com feitiços.",
     soon_title:"Cartas e Novidades chegam em breve",
     soon_body:"Estamos construindo a sala de jogo, a galeria de cartas e a página de novidades. Volte em breve.",
-    privacy:"Privacidade", signin:"Entrar", account:"Conta"
+    privacy:"Privacidade", signin:"Entrar", account:"Perfil"
   }
 };
 
@@ -192,6 +194,7 @@ function setLang(l){
   var a = document.getElementById("acct"), has = false;
   try { has = !!localStorage.getItem("lh-acct"); } catch(e) {}
   a.textContent = has ? d.account : d.signin;
+  a.href = has ? "profile.html" : "account.html";
 }
 document.querySelectorAll(".lang button").forEach(function(b){
   b.addEventListener("click", function(){ setLang(b.getAttribute("data-lang")); });

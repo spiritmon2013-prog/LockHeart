@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LockHeart - Profile</title>
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-page="profile">
+<header id="site-header"></header>
+<main><div class="wrap">
+<p class="banner" role="note" data-i18n="preview"></p>
+<h1 data-i18n="prof_title"></h1>
+<section class="card" id="v-load"><p class="muted" data-i18n="loading"></p></section>
+<section class="card" id="v-out" hidden><h2 id="gt"></h2><p class="muted" style="margin-bottom:16px" id="gb"></p><a class="btn main" href="account.html" data-i18n="btn_account"></a></section>
+<div class="cols" id="v-member" hidden>
+<section class="card"><div class="avatar" aria-hidden="true"></div><h2 data-i18n="lvl"></h2><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="margin-bottom:16px"><span style="width:0%"></span></div><p class="muted" style="font-size:15px" data-i18n="email"></p><p id="em" style="margin-bottom:16px;overflow-wrap:anywhere"></p><button class="btn ghost" id="so" type="button" data-i18n="signout"></button></section>
+<section class="card r"><h2 data-i18n="friends"></h2><label for="fc" data-i18n="fr_code"></label><input id="fc" type="text" value="" disabled data-i18n-ph="soon"><label for="fa" data-i18n="fr_add"></label><input id="fa" type="text" disabled data-i18n-ph="fr_code_ph"><button class="btn" type="button" disabled data-i18n="fr_btn"></button><p class="muted" style="margin-top:16px" data-i18n="fr_empty"></p></section>
+<section class="card y"><h2 data-i18n="sup_title"></h2><p class="muted" style="margin-bottom:16px" data-i18n="sup_lead"></p><a class="btn main" href="supporter.html" data-i18n="sup_link"></a></section>
+</div>
+</div></main>
+<footer id="site-footer"></footer>
+<script src="site.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+(function(){
+  var auth=null,user=null,ready=false;
+  function $(i){return document.getElementById(i)}
+  function paint(){
+    $("v-load").hidden=ready; $("v-out").hidden=true; $("v-member").hidden=true;
+    if(!ready)return;
+    if(user&&!user.isAnonymous){
+      $("v-member").hidden=false;$("em").textContent=user.email||user.displayName||"";
+    }else{
+      $("v-out").hidden=false;
+      var g=!!(user&&user.isAnonymous);
+      $("gt").textContent=LH.t(g?"prof_guest_t":"prof_out_t");
+      $("gb").textContent=LH.t(g?"prof_guest_b":"prof_out_b");
+    }
+    try{if(user&&!user.isAnonymous)localStorage.setItem("lh-acct","1");else localStorage.removeItem("lh-acct")}catch(e){}
+  }
+  document.addEventListener("lh:lang",paint);
+  $("so").addEventListener("click",function(){if(auth)auth.signOut()});
+  if(window.firebase){
+    try{
+      firebase.initializeApp(LH.CFG);auth=firebase.auth();
+      auth.onAuthStateChanged(function(u){user=u;ready=true;paint();LH.apply()});
+    }catch(e){ready=true;paint()}
+  }else{ready=true;paint()}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LockHeart - Store</title>
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-page="store">
+<header id="site-header"></header>
+<main><div class="wrap">
+<p class="banner" role="note" data-i18n="preview"></p>
+<h1 data-i18n="store_title"></h1><p class="lead" data-i18n="store_lead"></p>
+<section class="card">
+<div class="tabs" role="group" aria-label="Store"><button type="button" data-tab="backs" aria-pressed="true" data-i18n="tab_backs"></button><button type="button" data-tab="avatars" aria-pressed="false" data-i18n="tab_avatars"></button><button type="button" data-tab="sup" aria-pressed="false" data-i18n="tab_sup"></button></div>
+<div id="p-backs" class="items">
+<div class="item"><div class="sw" style="background:#2F6BFF" aria-hidden="true"></div><b>Deep Blue</b><button class="btn" type="button" disabled data-i18n="soon"></button></div>
+<div class="item"><div class="sw" style="background:#E5383B" aria-hidden="true"></div><b>Crimson</b><button class="btn" type="button" disabled data-i18n="soon"></button></div>
+<div class="item"><div class="sw" style="background:#FFC93C" aria-hidden="true"></div><b>Golden Heart</b><button class="btn" type="button" disabled data-i18n="soon"></button></div>
+<div class="item"><div class="sw" style="background:#1B2559" aria-hidden="true"></div><b>Midnight</b><button class="btn" type="button" disabled data-i18n="soon"></button></div>
+<div class="item"><div class="sw" style="background:#5A4BD6" aria-hidden="true"></div><b>Storm</b><button class="btn" type="button" disabled data-i18n="soon"></button></div>
+<div class="item"><div class="sw" style="background:#FF8A65" aria-hidden="true"></div><b>Coral</b><button class="btn" type="button" disabled data-i18n="soon"></button></div>
+<div class="item"><div class="sw" style="background:#FF5A1F" aria-hidden="true"></div><b>Ember</b><button class="btn" type="button" disabled data-i18n="soon"></button></div>
+<div class="item"><div class="sw" style="background:#3DAA6E" aria-hidden="true"></div><b>Moss</b><button class="btn" type="button" disabled data-i18n="soon"></button></div>
+</div>
+<p id="p-avatars" class="muted" hidden data-i18n="tab_empty"></p>
+<p id="p-sup" class="muted" hidden data-i18n="tab_empty"></p>
+</section>
+</div></main>
+<footer id="site-footer"></footer>
+<script src="site.js"></script>
+<script>
+document.querySelectorAll(".tabs button").forEach(function(b){
+  b.addEventListener("click",function(){
+    var k=b.getAttribute("data-tab");
+    document.querySelectorAll(".tabs button").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
+    ["backs","avatars","sup"].forEach(function(n){document.getElementById("p-"+n).hidden=(n!==k)});
+  });
+});
+</script>
+</body>
+</html>
