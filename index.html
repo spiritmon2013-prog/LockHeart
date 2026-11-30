@@ -65,6 +65,9 @@ footer a{margin-right:16px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
 
@@ -73,7 +76,7 @@ footer a{margin-right:16px}
     <a class="brand" href="#top" aria-label="LockHeart"><img src="assets/logo.png" alt="LockHeart"></a>
     <nav aria-label="Main">
       <a href="play/" data-i18n="nav_play">Play</a>
-      <a href="#soon" data-i18n="nav_cards">Cards</a>
+      <a href="cards.html" data-i18n="nav_cards">Cards</a>
       <a href="missions.html" data-i18n="nav_missions">Missions</a>
       <a href="progression.html" data-i18n="nav_progression">Progression</a>
       <a href="store.html" data-i18n="nav_store">Store</a>
@@ -94,7 +97,7 @@ footer a{margin-right:16px}
     <p class="tagline" id="tagline"></p>
     <div class="cta">
       <a class="btn play" href="play/" data-i18n="play_now">Play now</a>
-      <a class="btn cards" href="#soon" data-i18n="browse_cards">Browse cards</a>
+      <a class="btn cards" href="cards.html" data-i18n="browse_cards">Browse cards</a>
     </div>
     <!-- Later: the live counter will fill #online-count with a number -->
     <p class="online"><i aria-hidden="true"></i><span id="online-count" data-i18n="online_soon">Play against the CPU, or challenge a friend online.</span></p>
@@ -145,8 +148,8 @@ var T = {
     i2_t:"Traits", i2_b:"Equip powerful traits.",
     i3_t:"Domains", i3_b:"Terraform the battlefield with domain cards.",
     i4_t:"Spells", i4_b:"Outplay your opponent with spells.",
-    soon_title:"Cards and News are on the way",
-    soon_body:"We are building the game room, the card gallery and the news page. Check back soon.",
+    soon_title:"News is on the way",
+    soon_body:"We are building the news page. Check back soon.",
     privacy:"Privacy", signin:"Sign in", account:"Profile"
   },
   es:{
@@ -159,8 +162,8 @@ var T = {
     i2_t:"Rasgos", i2_b:"Equipa rasgos poderosos.",
     i3_t:"Dominios", i3_b:"Terraforma el campo de batalla con cartas de dominio.",
     i4_t:"Hechizos", i4_b:"Supera a tu rival con hechizos.",
-    soon_title:"Cartas y Noticias llegan pronto",
-    soon_body:"Estamos construyendo la sala de juego, la galería de cartas y la página de noticias. Vuelve pronto.",
+    soon_title:"Las noticias llegan pronto",
+    soon_body:"Estamos construyendo la página de noticias. Vuelve pronto.",
     privacy:"Privacidad", signin:"Iniciar sesión", account:"Perfil"
   },
   pt:{
@@ -173,8 +176,8 @@ var T = {
     i2_t:"Traços", i2_b:"Equipe traços poderosos.",
     i3_t:"Domínios", i3_b:"Terraforme o campo de batalha com cartas de domínio.",
     i4_t:"Feitiços", i4_b:"Supere seu adversário com feitiços.",
-    soon_title:"Cartas e Novidades chegam em breve",
-    soon_body:"Estamos construindo a sala de jogo, a galeria de cartas e a página de novidades. Volte em breve.",
+    soon_title:"As novidades chegam em breve",
+    soon_body:"Estamos construindo a página de novidades. Volte em breve.",
     privacy:"Privacidade", signin:"Entrar", account:"Perfil"
   }
 };

@@ -5,20 +5,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LockHeart - Missions</title>
 <link rel="stylesheet" href="site.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body data-page="missions">
 <header id="site-header"></header>
 <main><div class="wrap">
-<p class="banner" role="note" data-i18n="preview"></p>
+<p class="banner" role="note" data-i18n="banner_miss"></p>
 <h1 data-i18n="miss_title"></h1><p class="lead" data-i18n="miss_lead"></p>
 <section class="card"><div class="rows">
-<div class="mrow"><div class="what"><b data-i18n="m1"></b><small data-i18n="r_pack"></small></div><div class="bar s" role="progressbar" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><span style="width:0%"></span></div><span class="num">0/1</span><button class="btn" type="button" disabled data-i18n="claim"></button></div>
-<div class="mrow"><div class="what"><b data-i18n="m2"></b><small data-i18n="r_xp"></small></div><div class="bar s" role="progressbar" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><span style="width:0%"></span></div><span class="num">0/1</span><button class="btn" type="button" disabled data-i18n="claim"></button></div>
-<div class="mrow"><div class="what"><b data-i18n="m3"></b><small data-i18n="r_xp"></small></div><div class="bar s" role="progressbar" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><span style="width:0%"></span></div><span class="num">0/1</span><button class="btn" type="button" disabled data-i18n="claim"></button></div>
-<div class="mrow"><div class="what"><b data-i18n="m4"></b><small data-i18n="r_pack"></small></div><div class="bar s" role="progressbar" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><span style="width:0%"></span></div><span class="num">0/1</span><button class="btn" type="button" disabled data-i18n="claim"></button></div>
+<div class="mrow"><div class="what"><b data-i18n="m1"></b><small data-i18n="r_pack"></small></div><div class="bar s" id="bar-m1" role="progressbar" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><span style="width:0%"></span></div><span class="num" id="num-m1">0/1</span><button class="btn" type="button" disabled data-i18n="claim"></button></div>
+<div class="mrow"><div class="what"><b data-i18n="m2"></b><small data-i18n="r_xp"></small></div><div class="bar s" id="bar-m2" role="progressbar" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><span style="width:0%"></span></div><span class="num" id="num-m2">0/3</span><button class="btn" type="button" disabled data-i18n="claim"></button></div>
+<div class="mrow"><div class="what"><b data-i18n="m3"></b><small data-i18n="r_xp"></small></div><div class="bar s" id="bar-m3" role="progressbar" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><span style="width:0%"></span></div><span class="num" id="num-m3">0/1</span><button class="btn" type="button" disabled data-i18n="claim"></button></div>
+<div class="mrow"><div class="what"><b data-i18n="m4"></b><small data-i18n="r_pack"></small></div><div class="bar s" id="bar-m4" role="progressbar" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><span style="width:0%"></span></div><span class="num" id="num-m4">0/1</span><button class="btn" type="button" disabled data-i18n="claim"></button></div>
 </div></section>
 </div></main>
 <footer id="site-footer"></footer>
 <script src="site.js"></script>
+<script>
+function paintMissions(){
+  var pl=LH.player||{},W=pl.wins||0,P=pl.played||0;
+  var V={m1:[Math.min(W,1),1],m2:[Math.min(P,3),3],m3:[0,1],m4:[0,1]};
+  Object.keys(V).forEach(function(k){
+    var b=document.getElementById("bar-"+k);
+    b.firstChild.style.width=Math.round(100*V[k][0]/V[k][1])+"%";
+    b.setAttribute("aria-valuenow",String(V[k][0]));
+    document.getElementById("num-"+k).textContent=V[k][0]+"/"+V[k][1];
+  });
+}
+document.addEventListener("lh:player",paintMissions);
+LH.loadPlayer();
+</script>
 </body>
 </html>

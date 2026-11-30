@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LockHeart - Cards</title>
+<link rel="stylesheet" href="site.css">
+<style>
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:16px;margin-bottom:16px;box-shadow:6px 6px 0 var(--red)}
+.filters input,.filters select{width:100%;min-height:44px;font:inherit;font-size:16px;padding:10px 14px;margin:0;color:var(--ink);background:var(--bg);border:3px solid var(--black);border-radius:10px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:12px}
+.cc{display:block;padding:0;border:3px solid var(--black);border-radius:12px;background:var(--panel);cursor:pointer;overflow:hidden;box-shadow:4px 4px 0 var(--blue)}
+.cc img{display:block;width:100%;height:auto;aspect-ratio:418/574;background:var(--bg)}
+.cc:hover{transform:translateY(-2px)}
+dialog{background:var(--panel);color:var(--ink);border:3px solid var(--black);border-radius:14px;padding:20px;width:min(780px,94vw);box-shadow:8px 8px 0 var(--yellow);margin:auto}
+dialog::backdrop{background:rgba(0,0,0,.75)}
+.dl{display:flex;gap:22px;align-items:flex-start}
+.dl img{width:min(300px,42vw);height:auto;aspect-ratio:418/574;border-radius:12px;border:3px solid var(--black);flex:none;background:var(--bg)}
+.dl h2{font-size:26px;margin-bottom:8px}
+.dl .meta{color:var(--muted);margin-bottom:12px}
+.dl .stats{display:flex;gap:10px;margin-bottom:12px}
+.dl .stats span{border:3px solid var(--black);border-radius:10px;background:var(--bg);padding:4px 12px;font-weight:800}
+.dnav{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+@media (max-width:760px){.filters{grid-template-columns:1fr 1fr}.filters>div:first-child{grid-column:1/-1}.dl{flex-direction:column;align-items:center}.dl img{width:min(260px,70vw)}}
+</style>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body data-page="cards">
+<header id="site-header"></header>
+<main><div class="wrap">
+<h1 data-i18n="cards_title"></h1>
+<p class="lead" data-i18n="cards_lead"></p>
+<section class="card filters" aria-label="Filters">
+  <div><label for="fq" data-i18n="f_search"></label><input id="fq" type="search" autocomplete="off"></div>
+  <div><label for="fs" data-i18n="f_set"></label><select id="fs"><option value="" data-i18n="f_all"></option><option>Land</option><option>Sea</option><option>Sky</option><option>Wild</option></select></div>
+  <div><label for="fc" data-i18n="f_color"></label><select id="fc"><option value="" data-i18n="f_all"></option><option value="B" data-i18n="col_B"></option><option value="R" data-i18n="col_R"></option><option value="Y" data-i18n="col_Y"></option><option value="W" data-i18n="col_W"></option></select></div>
+  <div><label for="ft" data-i18n="f_type"></label><select id="ft"><option value="" data-i18n="f_all"></option><option value="c" data-i18n="role_c"></option><option value="s" data-i18n="role_s"></option><option value="sp" data-i18n="role_sp"></option><option value="fl" data-i18n="role_fl"></option><option value="d" data-i18n="role_d"></option><option value="tr" data-i18n="role_tr"></option></select></div>
+</section>
+<p id="count" class="muted" role="status" aria-live="polite"></p>
+<div id="grid" class="cgrid"></div>
+<p id="none" class="muted" hidden data-i18n="f_none"></p>
+</div></main>
+<dialog id="dlg" aria-labelledby="dn">
+  <div class="dl">
+    <img id="di" alt="">
+    <div>
+      <h2 id="dn"></h2>
+      <p class="meta" id="dm"></p>
+      <div class="stats" id="ds"></div>
+      <p id="dt"></p>
+      <div class="dnav">
+        <button class="btn ghost" id="dp" type="button" data-i18n="prev"></button>
+        <button class="btn ghost" id="dx" type="button" data-i18n="next"></button>
+        <button class="btn main" id="dc" type="button" data-i18n="close"></button>
+      </div>
+    </div>
+  </div>
+</dialog>
+<footer id="site-footer"></footer>
+<script src="site.js"></script>
+<script>
+(function(){
+  var ALL=[],list=[],cur=0;
+  function $(i){return document.getElementById(i)}
+  function norm(s){return String(s).toLowerCase().replace(/[^a-z0-9]/g,"")}
+  function filt(){
+    var q=norm($("fq").value),s=$("fs").value,c=$("fc").value,t=$("ft").value;
+    list=ALL.filter(function(x){return (!q||norm(x.n).indexOf(q)>=0)&&(!s||x.set===s)&&(!c||x.t===c)&&(!t||x.r===t)});
+    var g=$("grid");g.textContent="";
+    list.forEach(function(x,i){
+      var b=document.createElement("button");b.type="button";b.className="cc";
+      var im=document.createElement("img");im.src=x.img;im.alt=x.n;im.loading="lazy";im.decoding="async";im.width=418;im.height=574;
+      b.appendChild(im);b.addEventListener("click",function(){openCard(i)});g.appendChild(b);
+    });
+    $("none").hidden=list.length>0;
+    count();
+  }
+  function count(){$("count").textContent=list.length+" "+LH.t("f_count")}
+  function openCard(i){
+    cur=(i+list.length)%list.length;
+    var x=list[cur];if(!x)return;
+    $("di").src=x.img;$("di").alt=x.n;$("dn").textContent=x.n;
+    var m=[LH.t("role_"+x.r),x.set];if(x.fam)m.push(x.fam);m.push(LH.t("col_"+x.t));
+    $("dm").textContent=m.join(" · ");
+    var ds=$("ds");ds.textContent="";
+    if(x.r==="c"){["ST "+x.st,"WK "+x.wk].forEach(function(v){var sp=document.createElement("span");sp.textContent=v;ds.appendChild(sp)})}
+    $("dt").textContent=x.txt||"";
+    if(!$("dlg").open)$("dlg").showModal();
+  }
+  $("dp").addEventListener("click",function(){openCard(cur-1)});
+  $("dx").addEventListener("click",function(){openCard(cur+1)});
+  $("dc").addEventListener("click",function(){$("dlg").close()});
+  $("dlg").addEventListener("click",function(e){if(e.target===$("dlg"))$("dlg").close()});
+  $("dlg").addEventListener("keydown",function(e){if(e.key==="ArrowLeft"){openCard(cur-1)}else if(e.key==="ArrowRight"){openCard(cur+1)}});
+  ["fq","fs","fc","ft"].forEach(function(id){$(id).addEventListener("input",filt)});
+  document.addEventListener("lh:lang",function(){count();if($("dlg").open)openCard(cur)});
+  fetch("cards.json").then(function(r){return r.json()}).then(function(d){ALL=d;filt()}).catch(function(){$("none").hidden=false});
+})();
+</script>
+</body>
+</html>

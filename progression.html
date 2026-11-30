@@ -5,25 +5,45 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LockHeart - Progression</title>
 <link rel="stylesheet" href="site.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body data-page="progression">
 <header id="site-header"></header>
 <main><div class="wrap">
-<p class="banner" role="note" data-i18n="preview"></p>
+<p class="banner" role="note" data-i18n="banner_prog"></p>
 <h1 data-i18n="prog_title"></h1><p class="lead" data-i18n="prog_lead"></p>
 <div class="stack">
-<section class="card" aria-label="Level"><div class="levelrow"><strong data-i18n="lvl"></strong><span class="muted" data-i18n="xp"></span></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span style="width:0%"></span></div></section>
+<section class="card" aria-label="Level"><div class="levelrow"><strong data-lvl></strong><span class="muted" data-xp></span></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span data-fill style="width:0%"></span></div></section>
 <section class="card y"><h2 data-i18n="path_title"></h2><ol class="steps">
-<li class="step open"><div class="n" aria-hidden="true">1</div><h3 data-i18n="st1"></h3><p data-i18n="sd1"></p><span class="tag" data-i18n="stat_start"></span></li>
-<li class="step"><div class="n" aria-hidden="true">2</div><h3 data-i18n="st2"></h3><p data-i18n="sd2"></p><span class="tag" data-i18n="stat_lock"></span></li>
-<li class="step"><div class="n" aria-hidden="true">3</div><h3 data-i18n="st3"></h3><p data-i18n="sd3"></p><span class="tag" data-i18n="stat_lock"></span></li>
-<li class="step"><div class="n" aria-hidden="true">4</div><h3 data-i18n="st4"></h3><p data-i18n="sd4"></p><span class="tag" data-i18n="stat_lock"></span></li>
-<li class="step"><div class="n" aria-hidden="true">5</div><h3 data-i18n="st5"></h3><p data-i18n="sd5"></p><span class="tag" data-i18n="stat_lock"></span></li>
+<li class="step open"><div class="n" aria-hidden="true">1</div><h3 data-i18n="st1"></h3><p data-i18n="sd1"></p><span class="tag" data-step="1"></span></li>
+<li class="step"><div class="n" aria-hidden="true">2</div><h3 data-i18n="st2"></h3><p data-i18n="sd2"></p><span class="tag" data-step="2"></span></li>
+<li class="step"><div class="n" aria-hidden="true">3</div><h3 data-i18n="st3"></h3><p data-i18n="sd3"></p><span class="tag" data-step="3"></span></li>
+<li class="step"><div class="n" aria-hidden="true">4</div><h3 data-i18n="st4"></h3><p data-i18n="sd4"></p><span class="tag" data-step="4"></span></li>
+<li class="step"><div class="n" aria-hidden="true">5</div><h3 data-i18n="st5"></h3><p data-i18n="sd5"></p><span class="tag" data-step="5"></span></li>
 </ol></section>
 <section class="card r"><h2 data-i18n="xp_title"></h2><p class="muted" data-i18n="xp_body"></p></section>
 </div>
 </div></main>
 <footer id="site-footer"></footer>
 <script src="site.js"></script>
+<script>
+function paintSteps(){
+  var pl=LH.player||{},done=!!pl.tutorialDone,xp=pl.xp||0;
+  var S=[done?["done","stat_done"]:["open","stat_start"],
+         done?["done","stat_unlocked"]:["lock","stat_lock"],
+         ["lock","soon"],
+         (done||xp>0)?["open","stat_progress"]:["lock","stat_lock"],
+         ["lock","stat_lock"]];
+  document.querySelectorAll(".step").forEach(function(li,i){
+    li.className="step "+S[i][0];
+    var tg=li.querySelector(".tag");tg.setAttribute("data-i18n",S[i][1]);tg.textContent=LH.t(S[i][1]);
+  });
+}
+document.addEventListener("lh:lang",paintSteps);
+document.addEventListener("lh:player",paintSteps);
+LH.loadPlayer();
+</script>
 </body>
 </html>

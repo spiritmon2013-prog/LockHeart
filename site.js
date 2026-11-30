@@ -24,7 +24,10 @@ en:{
  prof_guest_t:"You’re playing as a guest",prof_guest_b:"Create an account to keep your progress and use friends.",
  btn_account:"Sign in or create account",email:"Email",signout:"Sign out",account:"Account",
  friends:"Friends",fr_code:"Your friend code",fr_add:"Add a friend with their code",fr_code_ph:"Friend code",fr_btn:"Add",fr_empty:"No friends yet.",
- sup_link:"Become a Supporter",loading:"One moment…"
+ sup_link:"Become a Supporter",loading:"One moment…",level:"Level",stat_done:"Done",stat_unlocked:"Unlocked",stat_progress:"In progress",
+ banner_prog:"Your level and XP are saved when you finish a match. Daily packs and the rest are coming soon.",
+ banner_miss:"Progress for the first two missions is saved. Claiming rewards is coming soon.",
+ cards_title:"Cards",cards_lead:"Browse every card in LockHeart.",f_search:"Search by name",f_set:"Set",f_color:"Color",f_type:"Type",f_all:"All",f_count:"cards",f_none:"No cards match your filters.",col_B:"Blue",col_R:"Red",col_Y:"Yellow",col_W:"White",role_c:"Creature",role_s:"Skill",role_sp:"Spell",role_fl:"Flip Spell",role_d:"Domain",role_tr:"Trait",close:"Close",prev:"Previous",next:"Next",family:"Family"
 },
 es:{
  nav_play:"Jugar",nav_cards:"Cartas",nav_missions:"Misiones",nav_progression:"Progresión",nav_store:"Tienda",nav_news:"Noticias",
@@ -49,7 +52,10 @@ es:{
  prof_guest_t:"Estás jugando como invitado",prof_guest_b:"Crea una cuenta para conservar tu progreso y usar amigos.",
  btn_account:"Iniciar sesión o crear cuenta",email:"Correo electrónico",signout:"Cerrar sesión",account:"Perfil",
  friends:"Amigos",fr_code:"Tu código de amigo",fr_add:"Añade a un amigo con su código",fr_code_ph:"Código de amigo",fr_btn:"Añadir",fr_empty:"Todavía no tienes amigos.",
- sup_link:"Hazte Supporter",loading:"Un momento…"
+ sup_link:"Hazte Supporter",loading:"Un momento…",level:"Nivel",stat_done:"Hecho",stat_unlocked:"Desbloqueado",stat_progress:"En curso",
+ banner_prog:"Tu nivel y tu XP se guardan al terminar una partida. Los sobres diarios y el resto llegarán pronto.",
+ banner_miss:"El progreso de las dos primeras misiones se guarda. Reclamar recompensas llegará pronto.",
+ cards_title:"Cartas",cards_lead:"Explora todas las cartas de LockHeart.",f_search:"Buscar por nombre",f_set:"Colección",f_color:"Color",f_type:"Tipo",f_all:"Todas",f_count:"cartas",f_none:"Ninguna carta coincide con los filtros.",col_B:"Azul",col_R:"Rojo",col_Y:"Amarillo",col_W:"Blanco",role_c:"Criatura",role_s:"Habilidad",role_sp:"Hechizo",role_fl:"Hechizo Flip",role_d:"Dominio",role_tr:"Rasgo",close:"Cerrar",prev:"Anterior",next:"Siguiente",family:"Familia"
 },
 pt:{
  nav_play:"Jogar",nav_cards:"Cartas",nav_missions:"Missões",nav_progression:"Progressão",nav_store:"Loja",nav_news:"Novidades",
@@ -74,11 +80,14 @@ pt:{
  prof_guest_t:"Você está jogando como convidado",prof_guest_b:"Crie uma conta para manter seu progresso e usar amigos.",
  btn_account:"Entrar ou criar conta",email:"E-mail",signout:"Sair",account:"Perfil",
  friends:"Amigos",fr_code:"Seu código de amigo",fr_add:"Adicione um amigo com o código dele",fr_code_ph:"Código de amigo",fr_btn:"Adicionar",fr_empty:"Você ainda não tem amigos.",
- sup_link:"Torne-se Supporter",loading:"Um momento…"
+ sup_link:"Torne-se Supporter",loading:"Um momento…",level:"Nível",stat_done:"Concluído",stat_unlocked:"Desbloqueado",stat_progress:"Em andamento",
+ banner_prog:"Seu nível e seu XP são salvos ao terminar uma partida. Os pacotes diários e o resto chegam em breve.",
+ banner_miss:"O progresso das duas primeiras missões é salvo. Resgatar recompensas chega em breve.",
+ cards_title:"Cartas",cards_lead:"Explore todas as cartas do LockHeart.",f_search:"Buscar pelo nome",f_set:"Coleção",f_color:"Cor",f_type:"Tipo",f_all:"Todas",f_count:"cartas",f_none:"Nenhuma carta corresponde aos filtros.",col_B:"Azul",col_R:"Vermelho",col_Y:"Amarelo",col_W:"Branco",role_c:"Criatura",role_s:"Habilidade",role_sp:"Feitiço",role_fl:"Feitiço Flip",role_d:"Domínio",role_tr:"Traço",close:"Fechar",prev:"Anterior",next:"Próxima",family:"Família"
 }};
 LH.lang="en";
 LH.t=function(k){var d=LH.T[LH.lang]||LH.T.en;return d[k]||LH.T.en[k]||k};
-LH.NAV=[["play","play/","nav_play"],["cards","index.html#soon","nav_cards"],["missions","missions.html","nav_missions"],["progression","progression.html","nav_progression"],["store","store.html","nav_store"],["news","index.html#soon","nav_news"]];
+LH.NAV=[["play","play/","nav_play"],["cards","cards.html","nav_cards"],["missions","missions.html","nav_missions"],["progression","progression.html","nav_progression"],["store","store.html","nav_store"],["news","index.html#soon","nav_news"]];
 LH.hasAcct=function(){try{return !!localStorage.getItem("lh-acct")}catch(e){return false}};
 LH.build=function(){
   var page=document.body.getAttribute("data-page")||"";
@@ -100,6 +109,7 @@ LH.apply=function(){
   document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-lang")===LH.lang?"true":"false")});
   var a=document.getElementById("acct");
   if(a){var has=LH.hasAcct();a.textContent=LH.t(has?"profile":"signin");a.setAttribute("href",has?"profile.html":"account.html")}
+  LH.paintLevel();
   document.dispatchEvent(new CustomEvent("lh:lang"));
 };
 LH.init=function(){
@@ -117,4 +127,39 @@ LH.init=function(){
   });
   LH.apply();
 };
+
+/* Player data: one record per player at players/{uid} in the Realtime Database. */
+LH.player=null;
+LH.xp=function(){return (LH.player&&LH.player.xp)||0};
+LH.lvl=function(){return 1+Math.floor(LH.xp()/100)};
+LH.paintLevel=function(){
+  var cur=LH.xp()%100;
+  document.querySelectorAll("[data-lvl]").forEach(function(e){e.textContent=LH.t("level")+" "+LH.lvl()});
+  document.querySelectorAll("[data-xp]").forEach(function(e){e.textContent=cur+" / 100 XP"});
+  document.querySelectorAll("[data-fill]").forEach(function(e){e.style.width=cur+"%";if(e.parentNode)e.parentNode.setAttribute("aria-valuenow",String(cur))});
+};
+LH.fb=function(){
+  if(LH._fb)return LH._fb;
+  var B="https://www.gstatic.com/firebasejs/10.12.2/";
+  function ld(u){return new Promise(function(ok,no){var s=document.createElement("script");s.src=u;s.onload=ok;s.onerror=function(){no(new Error("load"))};document.head.appendChild(s)})}
+  LH._fb=(async function(){
+    if(!window.firebase)await ld(B+"firebase-app-compat.js");
+    if(!firebase.auth)await ld(B+"firebase-auth-compat.js");
+    if(!firebase.database)await ld(B+"firebase-database-compat.js");
+    if(!firebase.apps.length)firebase.initializeApp(LH.CFG);
+    return {auth:firebase.auth(),db:firebase.database()};
+  })();
+  return LH._fb;
+};
+LH.loadPlayer=function(){
+  return LH.fb().then(function(f){
+    return new Promise(function(res){var o=f.auth.onAuthStateChanged(function(u){o();res(u)})}).then(function(u){
+      if(!u)return null;
+      return f.db.ref("players/"+u.uid).once("value").then(function(s){return s.val()});
+    });
+  }).then(function(v){LH.player=v},function(){LH.player=null}).then(function(){
+    LH.paintLevel();document.dispatchEvent(new CustomEvent("lh:player"));
+  });
+};
+
 if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",LH.init)}else{LH.init()}
