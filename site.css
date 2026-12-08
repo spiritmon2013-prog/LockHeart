@@ -72,3 +72,12 @@ footer{padding:20px 0 40px;color:var(--muted);font-size:15px}
 footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 @media (max-width:640px){nav{order:3;flex-basis:100%;gap:2px 18px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.flinks{display:flex;gap:16px;flex-wrap:wrap}
+.consent{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-size:15px;line-height:1.45}
+.consent input{margin-top:4px;flex:none}
+
+.wm{display:inline-block;font:900 30px/1 "Trebuchet MS","Arial Rounded MT Bold",Arial,sans-serif;letter-spacing:.5px;white-space:nowrap;-webkit-text-stroke:2px #000;paint-order:stroke fill;text-shadow:0 2px 0 #000}
+.wm .a{color:#38b6ff}.wm .b{color:#ff3030}.wm .c{color:#ffdd57}
+.wm.big{font-size:clamp(44px,11vw,96px);-webkit-text-stroke:4px #000;text-shadow:0 4px 0 #000,0 0 22px rgba(56,182,255,.35)}
+.hero .logo{text-align:center;line-height:1}

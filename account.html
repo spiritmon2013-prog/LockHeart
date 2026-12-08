@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LockHeart - Account</title>
+<title>TriLock TCG - Account</title>
 <meta name="robots" content="noindex">
 <style>
 :root{
@@ -56,25 +56,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 [hidden]{display:none!important}
 @media (max-width:640px){nav{order:3;flex-basis:100%;justify-content:space-between}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.wm{display:inline-block;font:900 30px/1 "Trebuchet MS","Arial Rounded MT Bold",Arial,sans-serif;letter-spacing:.5px;white-space:nowrap;-webkit-text-stroke:2px #000;paint-order:stroke fill;text-shadow:0 2px 0 #000}.wm .a{color:#38b6ff}.wm .b{color:#ff3030}.wm .c{color:#ffdd57}
+.brand{text-decoration:none}
+.flinks{display:flex;gap:16px;flex-wrap:wrap}
+.consent{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-size:15px;line-height:1.45}
+.consent input{margin-top:4px;flex:none}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
-    <a class="brand" href="index.html" aria-label="LockHeart"><img src="assets/logo.png" alt="LockHeart"></a>
+    <a class="brand" href="index.html" aria-label="TriLock TCG"><span class="wm" role="img" aria-label="TriLock TCG"><span class="a">Tri</span><span class="b">Lock</span> <span class="c">TCG</span></span></a>
     <nav aria-label="Main">
       <a href="play/" data-i18n="nav_play">Play</a>
-      <a href="index.html#soon" data-i18n="nav_cards">Cards</a>
       <a href="missions.html" data-i18n="nav_missions">Missions</a>
       <a href="progression.html" data-i18n="nav_progression">Progression</a>
       <a href="store.html" data-i18n="nav_store">Store</a>
       <a href="index.html#soon" data-i18n="nav_news">News</a>
     </nav>
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" data-lang="en">EN</button>
-      <button type="button" data-lang="es">ES</button>
-      <button type="button" data-lang="pt">PT</button>
-    </div>
   </div>
 </header>
 
@@ -89,6 +88,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
           <button type="button" id="tabIn" data-i18n="tab_in" aria-pressed="true">Sign in</button>
           <button type="button" id="tabUp" data-i18n="tab_up" aria-pressed="false">Create account</button>
         </div>
+        <label class="show consent"><input id="consent" type="checkbox"><span><span data-i18n="c1"></span><a href="legal/terms.html" target="_blank" rel="noopener" data-i18n="c_terms"></a><span data-i18n="c2"></span><a href="legal/privacy.html" target="_blank" rel="noopener" data-i18n="c_priv"></a><span data-i18n="c3"></span></span></label>
         <form id="form" novalidate>
           <label for="email" data-i18n="email">Email</label>
           <input id="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
@@ -101,7 +101,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
         <div class="or" aria-hidden="true"><span data-i18n="or">or</span></div>
         <button class="btn alt" id="google" type="button" data-i18n="google">Continue with Google</button>
         <button class="link" id="forgot" type="button" data-i18n="forgot">Forgot your password?</button>
-        <p class="kids" data-i18n="kids"></p>
       </div>
 
       <div id="memberbox" class="stack" hidden>
@@ -117,8 +116,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 
 <footer>
   <div class="wrap">
-    <a href="index.html">LockHeart</a>
-    <a href="#" data-i18n="privacy">Privacy</a>
+    <a href="index.html">TriLock TCG</a>
+    <div class="flinks"><a href="legal/privacy.html" data-i18n="privacy"></a><a href="legal/terms.html" data-i18n="terms_l"></a><a href="legal/cookies.html" data-i18n="cookies_l"></a><a href="legal/legal-notice.html" data-i18n="legal_l"></a></div>
   </div>
 </footer>
 
@@ -138,7 +137,7 @@ var T = {
     email:"Email", pass:"Password", pass_hint:"At least 8 characters.", show:"Show password",
     btn_in:"Sign in", btn_up:"Create account", or:"or", google:"Continue with Google", forgot:"Forgot your password?",
     kids:"Players under 13: ask a parent or guardian to create the account with their email. We only keep your email to save your progress.",
-    play:"Play now", signout:"Sign out", privacy:"Privacy",
+    play:"Play now", signout:"Sign out", c1:"I accept the ",c_terms:"Terms of Use",c2:" and the ",c_priv:"Privacy Policy",c3:". I am 13 or older. If I am under 14 and live in Spain, a parent or guardian agrees.",need_consent:"Please tick the box to accept the Terms and the Privacy Policy.",privacy:"Privacy",terms_l:"Terms",cookies_l:"Cookies",legal_l:"Legal notice",
     ok_in:"Welcome back!", ok_up:"Account created. Your progress is saved.", ok_out:"You are signed out.",
     reset_sent:"If that email has an account, a reset link is on its way. Check your inbox and spam folder.",
     need_email:"Type your email first.", need_pass:"Use at least 8 characters for your password.",
@@ -164,7 +163,7 @@ var T = {
     email:"Correo electrónico", pass:"Contraseña", pass_hint:"Al menos 8 caracteres.", show:"Mostrar contraseña",
     btn_in:"Iniciar sesión", btn_up:"Crear cuenta", or:"o", google:"Continuar con Google", forgot:"¿Olvidaste tu contraseña?",
     kids:"Jugadores menores de 13 años: pide a un padre, madre o tutor que cree la cuenta con su correo. Solo guardamos tu correo para conservar tu progreso.",
-    play:"Jugar ahora", signout:"Cerrar sesión", privacy:"Privacidad",
+    play:"Jugar ahora", signout:"Cerrar sesión", c1:"Acepto los ",c_terms:"Términos de uso",c2:" y la ",c_priv:"Política de privacidad",c3:". Tengo 13 años o más. Si tengo menos de 14 y vivo en España, mi madre, padre o tutor está de acuerdo.",need_consent:"Marca la casilla para aceptar los Términos y la Política de privacidad.",privacy:"Privacidad",terms_l:"Términos",cookies_l:"Cookies",legal_l:"Aviso legal",
     ok_in:"¡Bienvenido de nuevo!", ok_up:"Cuenta creada. Tu progreso está guardado.", ok_out:"Has cerrado sesión.",
     reset_sent:"Si ese correo tiene una cuenta, te llegará un enlace para restablecerla. Revisa tu bandeja de entrada y el spam.",
     need_email:"Escribe primero tu correo.", need_pass:"Usa al menos 8 caracteres en la contraseña.",
@@ -190,7 +189,7 @@ var T = {
     email:"E-mail", pass:"Senha", pass_hint:"Pelo menos 8 caracteres.", show:"Mostrar senha",
     btn_in:"Entrar", btn_up:"Criar conta", or:"ou", google:"Continuar com o Google", forgot:"Esqueceu a senha?",
     kids:"Jogadores com menos de 13 anos: peça a um pai, mãe ou responsável para criar a conta com o e-mail deles. Guardamos seu e-mail apenas para salvar seu progresso.",
-    play:"Jogar agora", signout:"Sair", privacy:"Privacidade",
+    play:"Jogar agora", signout:"Sair", c1:"Aceito os ",c_terms:"Termos de uso",c2:" e a ",c_priv:"Política de privacidade",c3:". Tenho 13 anos ou mais. Se tenho menos de 14 e moro na Espanha, um responsável concorda.",need_consent:"Marque a caixa para aceitar os Termos e a Política de privacidade.",privacy:"Privacidade",terms_l:"Termos",cookies_l:"Cookies",legal_l:"Aviso legal",
     ok_in:"Bem-vindo de volta!", ok_up:"Conta criada. Seu progresso está salvo.", ok_out:"Você saiu da conta.",
     reset_sent:"Se esse e-mail tiver uma conta, um link para redefinir a senha está a caminho. Confira a caixa de entrada e o spam.",
     need_email:"Digite seu e-mail primeiro.", need_pass:"Use pelo menos 8 caracteres na senha.",
@@ -270,7 +269,7 @@ function paint(){
 
 function setBusy(b){
   busy=b;
-  ["submit","google","forgot","signout","tabIn","tabUp"].forEach(function(id){var el=$(id);if(el)el.disabled=b});
+  ["submit","google","forgot","signout","tabIn","tabUp","consent"].forEach(function(id){var el=$(id);if(el)el.disabled=b});
 }
 
 async function run(fn,okKey){
@@ -292,6 +291,7 @@ $("form").addEventListener("submit",function(ev){
   ev.preventDefault();
   var em=emailVal(), pw=$("pw").value;
   if(!em){say("need_email","err");$("email").focus();return}
+  if(mode==="up"&&!$("consent").checked){say("need_consent","err");$("consent").focus();return}
   if(mode==="up"&&pw.length<8){say("need_pass","err");$("pw").focus();return}
   if(!pw){say("e_cred","err");$("pw").focus();return}
   if(mode==="up"){
@@ -308,6 +308,7 @@ $("form").addEventListener("submit",function(ev){
 });
 
 $("google").addEventListener("click",function(){
+  if(!$("consent").checked){say("need_consent","err");$("consent").focus();return}
   run(async function(){
     var p=new firebase.auth.GoogleAuthProvider();
     var u=auth.currentUser;
@@ -353,7 +354,7 @@ document.querySelectorAll(".lang button").forEach(function(b){
   var s="";
   try{s=localStorage.getItem("lh-lang")||""}catch(e){}
   if(!T[s]) s=(navigator.language||"en").slice(0,2);
-  lang=T[s]?s:"en";
+  lang="en";
   if(window.firebase){
     try{
       firebase.initializeApp(CFG);

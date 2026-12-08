@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LockHeart</title>
-<meta name="description" content="LockHeart is a trading card game built on a rock-paper-scissors system. Only the strong survive.">
+<title>TriLock TCG</title>
+<meta name="description" content="TriLock TCG is a trading card game built on a rock-paper-scissors system. Only the strong survive.">
 <style>
 :root{
   --bg:#14162B; --panel:#2A2E57; --ink:#FFFFFF; --muted:#B9BEE6;
@@ -58,12 +58,17 @@ h2{font-size:clamp(26px,4vw,36px);line-height:1.15;margin-bottom:12px}
 
 footer{padding:26px 0 40px;color:var(--muted);font-size:15px}
 footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
-footer a{margin-right:16px}
+footer a{margin-right:16px}.flinks{display:flex;gap:0;flex-wrap:wrap}
 
 @media (max-width:640px){
   nav{order:3;flex-basis:100%;justify-content:space-between}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.wm{display:inline-block;font:900 30px/1 "Trebuchet MS","Arial Rounded MT Bold",Arial,sans-serif;letter-spacing:.5px;white-space:nowrap;-webkit-text-stroke:2px #000;paint-order:stroke fill;text-shadow:0 2px 0 #000}
+.wm .a{color:#38b6ff}.wm .b{color:#ff3030}.wm .c{color:#ffdd57}
+.wm.big{font-size:clamp(44px,11vw,96px);-webkit-text-stroke:4px #000;text-shadow:0 4px 0 #000,0 0 22px rgba(56,182,255,.35)}
+.hero .logo{width:auto;text-align:center;line-height:1}
 </style>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -73,31 +78,24 @@ footer a{margin-right:16px}
 
 <header>
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="LockHeart"><img src="assets/logo.png" alt="LockHeart"></a>
+    <a class="brand" href="#top" aria-label="TriLock TCG"><span class="wm" role="img" aria-label="TriLock TCG"><span class="a">Tri</span><span class="b">Lock</span> <span class="c">TCG</span></span></a>
     <nav aria-label="Main">
       <a href="play/" data-i18n="nav_play">Play</a>
-      <a href="cards.html" data-i18n="nav_cards">Cards</a>
       <a href="missions.html" data-i18n="nav_missions">Missions</a>
       <a href="progression.html" data-i18n="nav_progression">Progression</a>
       <a href="store.html" data-i18n="nav_store">Store</a>
       <a href="#soon" data-i18n="nav_news">News</a>
     </nav>
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" data-lang="en">EN</button>
-      <button type="button" data-lang="es">ES</button>
-      <button type="button" data-lang="pt">PT</button>
-    </div>
     <a class="acct" id="acct" href="account.html">Sign in</a>
   </div>
 </header>
 
 <main id="top">
   <div class="wrap hero">
-    <img class="logo" src="assets/logo.png" alt="LockHeart">
+    <div class="logo"><span class="wm big" role="img" aria-label="TriLock TCG"><span class="a">Tri</span><span class="b">Lock</span> <span class="c">TCG</span></span></div>
     <p class="tagline" id="tagline"></p>
     <div class="cta">
       <a class="btn play" href="play/" data-i18n="play_now">Play now</a>
-      <a class="btn cards" href="cards.html" data-i18n="browse_cards">Browse cards</a>
     </div>
     <!-- Later: the live counter will fill #online-count with a number -->
     <p class="online"><i aria-hidden="true"></i><span id="online-count" data-i18n="online_soon">Play against the CPU, or challenge a friend online.</span></p>
@@ -105,7 +103,7 @@ footer a{margin-right:16px}
 
   <section id="about">
     <div class="wrap">
-      <h2 data-i18n="about_title">What is LockHeart?</h2>
+      <h2 data-i18n="about_title">What is TriLock TCG?</h2>
       <p class="lead" data-i18n="about_body"></p>
       <div class="grid">
         <div class="item"><h3 data-i18n="i1_t">Creatures</h3><p data-i18n="i1_b"></p></div>
@@ -130,7 +128,7 @@ footer a{margin-right:16px}
       <!-- Replace each # with your real link -->
       <a href="#">Discord</a><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">YouTube</a>
     </div>
-    <a href="#" data-i18n="privacy">Privacy</a>
+    <div class="flinks"><a href="legal/privacy.html" data-i18n="privacy"></a><a href="legal/terms.html" data-i18n="terms_l"></a><a href="legal/cookies.html" data-i18n="cookies_l"></a><a href="legal/legal-notice.html" data-i18n="legal_l"></a></div>
   </div>
 </footer>
 
@@ -142,7 +140,7 @@ var T = {
     taglines:["A trading card game where every card beats one and loses to another. Only the strong survive."],
     nav_play:"Play", nav_cards:"Cards", nav_news:"News", nav_community:"Community", nav_missions:"Missions", nav_progression:"Progression", nav_store:"Store",
     play_now:"Play now", browse_cards:"Browse cards", online_soon:"Play against the CPU, or challenge a friend online.",
-    about_title:"What is LockHeart?",
+    about_title:"What is TriLock TCG?",
     about_body:"A trading card game built on a rock-paper-scissors system: every card is strong against one and weak against another.",
     i1_t:"Creatures", i1_b:"Unleash alien creatures.",
     i2_t:"Traits", i2_b:"Equip powerful traits.",
@@ -150,13 +148,13 @@ var T = {
     i4_t:"Spells", i4_b:"Outplay your opponent with spells.",
     soon_title:"News is on the way",
     soon_body:"We are building the news page. Check back soon.",
-    privacy:"Privacy", signin:"Sign in", account:"Profile"
+    privacy:"Privacy",terms_l:"Terms",cookies_l:"Cookies",legal_l:"Legal notice", signin:"Sign in", account:"Profile"
   },
   es:{
     taglines:["Un juego de cartas coleccionables donde cada carta vence a una y pierde contra otra. Solo los fuertes sobreviven."],
     nav_play:"Jugar", nav_cards:"Cartas", nav_news:"Noticias", nav_community:"Comunidad", nav_missions:"Misiones", nav_progression:"Progresión", nav_store:"Tienda",
     play_now:"Jugar ahora", browse_cards:"Ver cartas", online_soon:"Juega contra la CPU o desafía a un amigo en línea.",
-    about_title:"¿Qué es LockHeart?",
+    about_title:"¿Qué es TriLock TCG?",
     about_body:"Un juego de cartas coleccionables basado en un sistema de piedra, papel o tijera: cada carta es fuerte contra una y débil contra otra.",
     i1_t:"Criaturas", i1_b:"Libera criaturas alienígenas.",
     i2_t:"Rasgos", i2_b:"Equipa rasgos poderosos.",
@@ -164,13 +162,13 @@ var T = {
     i4_t:"Hechizos", i4_b:"Supera a tu rival con hechizos.",
     soon_title:"Las noticias llegan pronto",
     soon_body:"Estamos construyendo la página de noticias. Vuelve pronto.",
-    privacy:"Privacidad", signin:"Iniciar sesión", account:"Perfil"
+    privacy:"Privacidad",terms_l:"Términos",cookies_l:"Cookies",legal_l:"Aviso legal", signin:"Iniciar sesión", account:"Perfil"
   },
   pt:{
     taglines:["Um jogo de cartas colecionáveis onde cada carta vence uma e perde para outra. Só os fortes sobrevivem."],
     nav_play:"Jogar", nav_cards:"Cartas", nav_news:"Novidades", nav_community:"Comunidade", nav_missions:"Missões", nav_progression:"Progressão", nav_store:"Loja",
     play_now:"Jogar agora", browse_cards:"Ver cartas", online_soon:"Jogue contra a CPU ou desafie um amigo online.",
-    about_title:"O que é o LockHeart?",
+    about_title:"O que é o TriLock TCG?",
     about_body:"Um jogo de cartas colecionáveis baseado em um sistema de pedra, papel e tesoura: cada carta é forte contra uma e fraca contra outra.",
     i1_t:"Criaturas", i1_b:"Libere criaturas alienígenas.",
     i2_t:"Traços", i2_b:"Equipe traços poderosos.",
@@ -178,7 +176,7 @@ var T = {
     i4_t:"Feitiços", i4_b:"Supere seu adversário com feitiços.",
     soon_title:"As novidades chegam em breve",
     soon_body:"Estamos construindo a página de novidades. Volte em breve.",
-    privacy:"Privacidade", signin:"Entrar", account:"Perfil"
+    privacy:"Privacidade",terms_l:"Termos",cookies_l:"Cookies",legal_l:"Aviso legal", signin:"Entrar", account:"Perfil"
   }
 };
 
@@ -205,7 +203,7 @@ document.querySelectorAll(".lang button").forEach(function(b){
 var start = "en";
 try { start = localStorage.getItem("lh-lang") || ""; } catch(e) {}
 if (!T[start]) { start = (navigator.language || "en").slice(0,2); }
-setLang(T[start] ? start : "en");
+setLang("en");
 </script>
 </body>
 </html>
